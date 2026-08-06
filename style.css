@@ -232,6 +232,10 @@ footer a {
         display: none; /* Hide the navigation */
     }
 
+    #main-nav.show ul {
+        display: block; /* Un-hide the nav list when the toggle adds .show to #main-nav */
+    }
+
     nav ul li {
         display: block;
         margin: 10px 0;

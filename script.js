@@ -145,46 +145,54 @@ document.addEventListener("DOMContentLoaded", function () {
           <img src="${project.image}" alt="${project.name}"><p>${project.subtext}</p><hr>`;
     }
     projectList.appendChild(projectDiv);
-
-    // Highlights the code snippets
-    Prism.highlightAll();
-
-    // Toggle the navigation menu on mobile
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navList = document.getElementById("main-nav");
-
-    menuToggle.addEventListener("click", function () {
-      console.log("Menu button clicked");
-      navList.classList.toggle("show");
-    });
-
-    // Ensure the navigation reappears if the screen size is increased
-    window.addEventListener("resize", function () {
-      console.log("Window resized");
-      if (window.innerWidth > 768) {
-        navList.classList.add("show");
-      } else {
-        navList.classList.remove("show");
-      }
-    });
-
-    // Check if the browser supports smooth scrolling
-    if ("scrollBehavior" in document.documentElement.style) {
-      // Smooth scrolling for anchor links
-      document.querySelectorAll('nav a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-
-          const target = document.querySelector(this.getAttribute("href"));
-          if (target) {
-            target.scrollIntoView({
-              behavior: "smooth",
-            });
-          }
-        });
-      });
-    }
   });
+
+  // Highlights the code snippets
+  Prism.highlightAll();
+
+  // Toggle the navigation menu on mobile
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navList = document.getElementById("main-nav");
+
+  // Keep the button's aria-expanded state matching the nav's visibility
+  function syncAriaExpanded() {
+    menuToggle.setAttribute(
+      "aria-expanded",
+      navList.classList.contains("show") ? "true" : "false"
+    );
+  }
+
+  menuToggle.addEventListener("click", function () {
+    navList.classList.toggle("show");
+    syncAriaExpanded();
+  });
+
+  // Ensure the navigation reappears if the screen size is increased
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 768) {
+      navList.classList.add("show");
+    } else {
+      navList.classList.remove("show");
+    }
+    syncAriaExpanded();
+  });
+
+  // Check if the browser supports smooth scrolling
+  if ("scrollBehavior" in document.documentElement.style) {
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('nav a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const target = document.querySelector(this.getAttribute("href"));
+        if (target) {
+          target.scrollIntoView({
+            behavior: "smooth",
+          });
+        }
+      });
+    });
+  }
 
   function escapeHtml(html) {
     // Replace special characters with their HTML entities
